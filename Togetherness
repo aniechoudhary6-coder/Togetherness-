@@ -1,0 +1,97 @@
+<!-- Personalized Spotify Song Page with QR -->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Year of Togetherness</title>
+  <style>
+    :root{--bg:#0f1724;--card:#0b1220;--muted:#9aa4b2;--accent:#1db954}
+    *{box-sizing:border-box}
+    body{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,'Helvetica Neue',Arial;margin:0;background:linear-gradient(180deg,#071024 0%, #0c1626 100%);color:#e6eef6;display:flex;align-items:center;justify-content:center;min-height:100vh;padding:20px}
+    .card{max-width:900px;width:100%;background:rgba(255,255,255,0.02);border-radius:12px;padding:18px;display:grid;grid-template-columns:1fr 400px;gap:18px;align-items:start;box-shadow:0 8px 30px rgba(2,6,23,0.6)}
+    .left{display:flex;flex-direction:column;gap:12px}
+    .photo{width:100%;height:320px;border-radius:10px;object-fit:cover;background:#111}
+    h1{margin:0;font-size:1.6rem}
+    p.lead{margin:0;color:var(--muted);line-height:1.5}
+    .spotify-wrap{margin-top:8px}
+    iframe{border-radius:8px;border:0}
+    .open-btn{display:inline-block;margin-top:12px;padding:10px 14px;border-radius:10px;background:var(--accent);color:#012012;text-decoration:none;font-weight:600}
+    .right{display:flex;flex-direction:column;gap:14px;align-items:center}
+    .qr-card{background:rgba(255,255,255,0.02);padding:12px;border-radius:10px;width:100%;text-align:center}
+    .qr-card img{width:220px;height:220px}
+    label.small{display:block;font-size:0.85rem;color:var(--muted);margin-bottom:8px}
+    .mini{font-size:0.9rem;color:var(--muted);margin-top:6px}
+    .btn-row{display:flex;gap:10px;margin-top:8px}
+    .btn{padding:8px 10px;border-radius:8px;background:#14202b;color:#dfeff1;text-decoration:none;font-weight:600;border:1px solid rgba(255,255,255,0.03)}
+    footer{grid-column:1/-1;font-size:0.85rem;color:var(--muted);margin-top:8px;text-align:center}
+    @media (max-width:880px){.card{grid-template-columns:1fr;padding:14px}.photo{height:220px}.right{flex-direction:row;justify-content:space-between}}
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="left">
+      <!-- Your uploaded photo -->
+      <img id="cover" class="photo" src="Screenshot_20250903_131228_Drive.jpg" alt="Our Photo" />
+
+      <!-- Title & Message -->
+      <h1 id="title">Year of Togetherness</h1>
+      <p class="lead" id="message">Here’s to us and the moments we’ve shared. A song that will always remind me of you ❤️</p>
+
+      <!-- Spotify Embed -->
+      <div class="spotify-wrap">
+        <iframe id="spotify-embed" src="https://open.spotify.com/embed/track/3aaiAWCet6sbfOfLSn3g7i" width="100%" height="80" allow="encrypted-media"></iframe>
+        <div class="mini">If the player doesn’t work on your device, use the button below to open the song in the Spotify app.</div>
+        <a id="open-spotify" class="open-btn" href="https://open.spotify.com/track/3aaiAWCet6sbfOfLSn3g7i" target="_blank" rel="noopener noreferrer">Open in Spotify</a>
+      </div>
+    </div>
+
+    <div class="right">
+      <div class="qr-card">
+        <label class="small">Scan to open this page</label>
+        <img id="page-qr" src="" alt="QR code that opens this page" />
+      </div>
+
+      <div class="qr-card">
+        <label class="small">QR to open Spotify track directly</label>
+        <img id="spotify-qr" src="" alt="QR code that opens Spotify track" />
+        <div class="btn-row">
+          <a id="dl-page-qr" class="btn" href="#">Download page QR</a>
+          <a id="dl-spotify-qr" class="btn" href="#">Download Spotify QR</a>
+        </div>
+      </div>
+    </div>
+
+    <footer>Made with ❤️ for our special year together.</footer>
+  </div>
+
+  <script>
+    const TRACK_ID = '3aaiAWCet6sbfOfLSn3g7i';
+    const SPOTIFY_LINK = `https://open.spotify.com/track/${TRACK_ID}`;
+
+    function makeQR(data, size = 300){
+      return 'https://api.qrserver.com/v1/create-qr-code/?size=' + size + 'x' + size + '&data=' + encodeURIComponent(data);
+    }
+
+    const pageQrImg = document.getElementById('page-qr');
+    const spotifyQrImg = document.getElementById('spotify-qr');
+    const pageUrl = window.location.href;
+    pageQrImg.src = makeQR(pageUrl, 300);
+    spotifyQrImg.src = makeQR(SPOTIFY_LINK, 300);
+
+    document.getElementById('open-spotify').href = SPOTIFY_LINK;
+    document.getElementById('spotify-embed').src = `https://open.spotify.com/embed/track/${TRACK_ID}`;
+
+    function downloadImage(imgSrc, filename){
+      const a = document.createElement('a');
+      a.href = imgSrc;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+    }
+    document.getElementById('dl-page-qr').addEventListener('click', function(e){ e.preventDefault(); downloadImage(pageQrImg.src, 'page-qr.png'); });
+    document.getElementById('dl-spotify-qr').addEventListener('click', function(e){ e.preventDefault(); downloadImage(spotifyQrImg.src, 'spotify-qr.png'); });
+  </script>
+</body>
+</html>
